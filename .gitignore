@@ -1,0 +1,17 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+.vite/
+*.zip
+*.bundle
+*.7z
+*.tar
+*.gz
+*.log
+.env
+.env.*
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

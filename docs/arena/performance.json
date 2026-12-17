@@ -1,0 +1,74 @@
+[
+  {
+    "id": "train-mochi",
+    "quality": 0,
+    "ms": 1858,
+    "fps": 30.1,
+    "calls": 142,
+    "triangles": 23518,
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "human-vs-ai",
+    "quality": 0,
+    "ms": 1851,
+    "fps": 29.7,
+    "calls": 38,
+    "triangles": 10630,
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "evolution",
+    "quality": 0,
+    "ms": 1856,
+    "fps": 30.2,
+    "calls": 194,
+    "triangles": 67978,
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "drawing",
+    "quality": 0,
+    "ms": 1863,
+    "fps": 30.1,
+    "calls": 79,
+    "triangles": 15646,
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "racing",
+    "quality": 0,
+    "ms": 1850,
+    "fps": 29.7,
+    "calls": 106,
+    "triangles": 15952,
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "swarm",
+    "quality": 0,
+    "ms": 1852,
+    "fps": 30.2,
+    "calls": 37,
+    "triangles": 20326,
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "train-mochi",
+    "quality": 2,
+    "ms": 1862,
+    "fps": 60.2,
+    "calls": 254,
+    "triangles": 62710,
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+  },
+  {
+    "id": "racing",
+    "quality": 2,
+    "ms": 1857,
+    "fps": 60.3,
+    "calls": 268,
+    "triangles": 59028,
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+  }
+]

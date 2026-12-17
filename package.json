@@ -1,0 +1,21 @@
+{
+  "name": "aiml-island",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "preview": "vite preview --host 127.0.0.1",
+    "build": "node --experimental-strip-types tools/validate.mjs && tsc --noEmit && vite build && node --experimental-strip-types tools/static.mjs",
+    "test": "playwright test"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "vite": "8.4.4",
+    "typescript": "7.0.2",
+    "@types/three": "0.187.0",
+    "prettier": "3.10.3"
+  }
+}

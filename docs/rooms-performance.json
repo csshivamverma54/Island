@@ -1,0 +1,62 @@
+[
+  {
+    "path": "/about",
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "ms": 1600,
+    "calls": 55,
+    "tris": 23750,
+    "width": 1088,
+    "height": 612,
+    "frames": 53,
+    "renderFPS": 30,
+    "transfer": 469867
+  },
+  {
+    "path": "/projects",
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "ms": 1618.3999999999069,
+    "calls": 125,
+    "tris": 27462,
+    "width": 1088,
+    "height": 612,
+    "frames": 53,
+    "renderFPS": 30.27681660899828,
+    "transfer": 428746
+  },
+  {
+    "path": "/playground",
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "ms": 1607.8999999999069,
+    "calls": 67,
+    "tris": 13416,
+    "width": 1088,
+    "height": 612,
+    "frames": 51,
+    "renderFPS": 29.85260277380607,
+    "transfer": 1500
+  },
+  {
+    "path": "/education",
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "ms": 1606.8999999999069,
+    "calls": 39,
+    "tris": 29168,
+    "width": 1088,
+    "height": 612,
+    "frames": 17,
+    "renderFPS": 8.71242765573515,
+    "transfer": 212877
+  },
+  {
+    "path": "/contact",
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "ms": 1610.2999999998137,
+    "calls": 30,
+    "tris": 6204,
+    "width": 1088,
+    "height": 612,
+    "frames": 53,
+    "renderFPS": 29.80811029001152,
+    "transfer": 263138
+  }
+]

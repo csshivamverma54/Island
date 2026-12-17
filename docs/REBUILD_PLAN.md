@@ -1,0 +1,2 @@
+# Rebuild plan
+Keep history and the local typeface. Replace the floating diorama with a metre-scale volcanic island. Use a single Three.js context with terrain functions shared by shaders, collision, planting and navigation. Use Vite, TypeScript and native semantic controls to keep the directory independent of the GPU. Split destination code and experiments from the world. Test against production with Chrome, inspect views and package from the development branch.

@@ -1,0 +1,17 @@
+{
+  "renderer": "ANGLE (AMD, AMD Radeon 760M Graphics (0x000015BF) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "frames": 228,
+  "ms": 3804.0999999999995,
+  "fps": 59.93533293025946,
+  "width": 870,
+  "height": 489,
+  "pos": [
+    9.57880708586291,
+    63.722696933143084,
+    212.71867817872857
+  ],
+  "calls": 138,
+  "tris": 738672,
+  "q": 0
+}
