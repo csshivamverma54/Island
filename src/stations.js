@@ -307,7 +307,7 @@ export function SecondaryPageShell(
   ui.replaceChildren(root)
   root.className = 'destination-room ' + k
   root.dataset.reduced = S.reduce
-  const title = k === 'island' ? 'Shivam Verma' : l.site?.name || l.name
+  const title = k === 'island' ? 'Shivam Verma — AI/ML Island' : l.site?.name || l.name
   const heading = `<h1 tabindex="-1">${title}</h1>`
   const directory = `<div class="object-list">${items.map((r, i) => `<button data-record="${i}">${r.name} <span>↗</span></button>`).join('')}</div>`
   if (k === 'island' || k === 'map') {

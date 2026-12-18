@@ -2,6 +2,10 @@ import { companion } from './companion/controller'
 import './style-extra.css'
 import { sites } from './geo'
 import { pages } from './portfolio'
+import { metadata } from './seo.js'
+import { games } from './arena/list'
+import { research, areas, areaNames } from './innovation/research'
+import { catalog } from './catalog'
 import { SecondaryPageShell } from './stations'
 import { audio } from './sound'
 const $ = (id: string) => document.getElementById(id)!
@@ -328,9 +332,11 @@ function render() {
     history.replaceState({}, '', path + location.search)
   }
   let world = path === '/' || path === '/island'
-  if ((!world && !(path in pages)) || (failed && world)) {
+  const worldFallback = failed && world
+  if ((!world && !(path in pages)) || worldFallback) {
     path = '/quick'
-    history.replaceState({}, '', path)
+    // A missing WebGL context changes the presentation, not the home URL.
+    if (!worldFallback) history.replaceState({}, '', path)
     world = false
   }
   if (!world && S.intro) {
@@ -340,9 +346,27 @@ function render() {
   S.live = world
   mochi.onRoute(path)
   ui.hidden = hidden = false
-  document.title =
-    (world ? 'AI/ML Island' : (pages as Record<string, string[]>)[path][0]) +
-    ' · Shivam Verma'
+  const seoPath = worldFallback ? (location.pathname.replace(/\/$/, '') || '/') : path
+  const seoId = seoPath.split('/').at(-1) || ''
+  const game = games.find(g => seoPath === '/arena/' + g[0])
+  const study = research.find(s => seoPath === '/innovation/' + s.id)
+  const areaIndex = areas.findIndex(area => area === seoId)
+  const product = catalog.find(p => seoPath === '/featured/' + p.id || seoPath === '/projects/' + p.id)
+  const pageText = (pages as Record<string, string[]>)[seoPath] || []
+  const meta = metadata(seoPath,
+    game?.[1] || study?.title || (seoPath.startsWith('/innovation/') && areaIndex >= 0 ? areaNames[areaIndex] : '') || product?.name || pageText[0],
+    game?.[2] || study?.summary || product?.fullDescription || pageText[1])
+  document.title = meta.title
+  document.querySelector('link[rel="canonical"]')?.setAttribute('href', meta.canonical)
+  for (const [selector, value] of [
+    ['meta[name="description"]', meta.description],
+    ['meta[name="robots"]', meta.indexable ? 'index, follow, max-image-preview:large' : 'noindex, follow'],
+    ['meta[property="og:title"]', meta.title],
+    ['meta[property="og:description"]', meta.description],
+    ['meta[property="og:url"]', meta.canonical],
+    ['meta[name="twitter:title"]', meta.title],
+    ['meta[name="twitter:description"]', meta.description],
+  ]) document.querySelector(selector)?.setAttribute('content', value)
   document.body.className = world ? 'island' : 'page'
   engine?.C.clear()
   engine?.sync()

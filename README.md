@@ -1,6 +1,6 @@
 # AI/ML Island
 
-Shivam Verma's interactive portfolio. Explore a tropical research campus or open /quick for the printable, keyboard-friendly directory.
+Shivam Verma's interactive AI/ML portfolio, **[AI/ML Island (Shivam Island)](https://shivam-island.pages.dev/)**. Explore a tropical research campus or open /quick for the printable, keyboard-friendly directory.
 
 ![Island overview](docs/views/front.jpg)
 
