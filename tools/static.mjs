@@ -22,7 +22,7 @@ const person = {
 }
 const schema = {
   '@context': 'https://schema.org', '@graph': [
-    { '@type': 'WebSite', '@id': origin + '/#website', url: origin + '/', name: 'AI/ML Island', alternateName: ['AIML Island', 'Shivam Island', 'Shivam AI/ML Island'], creator: { '@id': person['@id'] }, inLanguage: 'en' },
+    { '@type': 'WebSite', '@id': origin + '/#website', url: origin + '/', name: 'AI/ML Island', alternateName: ['AIML Island', 'Shivam Island', 'Shivam AI/ML Island', 'Shivam AIML Island'], creator: { '@id': person['@id'] }, inLanguage: 'en' },
     person,
     { '@type': 'ProfilePage', '@id': origin + '/#profile', url: origin + '/', name: siteName, description, mainEntity: { '@id': person['@id'] }, isPartOf: { '@id': origin + '/#website' }, image },
   ],
@@ -33,7 +33,7 @@ const linkLabels = {
   '/arena': 'Underground AI Arena', '/skills': 'Technical skills', '/experience': 'Engineering experience',
   '/education': 'Education and certifications', '/resume': 'Résumé', '/contact': 'Contact',
 }
-const links = Object.entries(linkLabels).map(([url,label]) => '<li><a href="' + url + '">' + escape(label) + '</a></li>').join('')
+const links = Object.entries(linkLabels).map(([url,label]) => '<li><a href="' + url + '/">' + escape(label) + '</a></li>').join('')
 const routesWithContent = []
 for (const path of paths) {
   const url = '/' + path
@@ -66,7 +66,7 @@ for (const path of paths) {
     ...(home ? ['<script type="application/ld+json">' + JSON.stringify(schema).replace(/</g, '\\u003c') + '</script>'] : []),
   ].join('\n    ')
   const fallback = '<main id="ui"><article class="static-portfolio"><h1>' + escape(heading) + '</h1><p>' + escape(meta.description) + '</p>' +
-    (home || url === '/quick' ? '<p>Shivam’s AI/ML Island is an interactive portfolio by Shivam Verma, a Computer Science student at the University of Mumbai. Explore machine learning, computer vision, data science, engineering and research.</p><h2>Selected projects</h2><p><a href="/projects/gesturebridge">GestureBridge</a> — sign language communication using MediaPipe and PyTorch. <a href="/projects/student-score-prediction">Student Score Prediction</a> — regression with Python and scikit-learn.</p>' : '') +
+    (home || url === '/quick' ? '<p>Shivam’s AI/ML Island is an interactive portfolio by Shivam Verma, a Computer Science student at the University of Mumbai. Explore machine learning, computer vision, data science, engineering and research.</p><h2>Selected projects</h2><p><a href="/projects/gesturebridge/">GestureBridge</a> — sign language communication using MediaPipe and PyTorch. <a href="/projects/student-score-prediction/">Student Score Prediction</a> — regression with Python and scikit-learn.</p>' : '') +
     '<nav aria-label="Portfolio destinations"><h2>Explore AI/ML Island</h2><ul>' + links + '</ul></nav><p><a href="https://github.com/csshivamverma54">GitHub</a> · <a href="https://www.linkedin.com/in/csshivamverma54/">LinkedIn</a></p></article></main>'
   const html = template.replace(/<title>[^<]*<\/title>/, head).replace('<main id="ui"></main>', fallback)
   assert(html.includes('class="static-portfolio"') && html.includes('rel="canonical"'), 'SEO template did not match')
@@ -76,8 +76,11 @@ for (const path of paths) {
   if (meta.indexable && !aliases[url] && (primary[url] || game || study || areaIndex >= 0)) routesWithContent.push(meta.canonical)
 }
 const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + [...new Set(routesWithContent)].map(url => '  <url><loc>' + escape(url) + '</loc></url>').join('\n') + '\n</urlset>\n'
+const urls = [...new Set(routesWithContent)]
+assert(urls.includes(origin + '/') && urls.every(u => u.startsWith(origin + '/') && u.endsWith('/')), 'Invalid sitemap URL')
 await writeFile('dist/sitemap.xml', sitemap)
-await writeFile('dist/robots.txt', 'User-agent: *\nAllow: /\nSitemap: ' + origin + '/sitemap.xml\n')
+await writeFile('dist/sitemap.txt', urls.join('\n') + '\n')
+await writeFile('dist/robots.txt', 'User-agent: *\nAllow: /\nSitemap: ' + origin + '/sitemap.xml\nSitemap: ' + origin + '/sitemap.txt\n')
 await copyFile('docs/views/front.jpg', 'dist/island-preview.jpg')
 for (const file of ['FONT-LICENSE', 'THREE-LICENSE', 'docs/ASSET_REGISTER.md'])
   await copyFile(file, 'dist/' + file.split('/').at(-1))

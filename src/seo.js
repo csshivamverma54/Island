@@ -3,7 +3,7 @@ export const origin = 'https://shivam-island.pages.dev'
 export const siteName = 'Shivam Verma | AI/ML Island'
 export const description = 'Explore Shivam Verma’s AI/ML Island, an interactive 3D portfolio of machine learning, data science, computer vision, GestureBridge, research experiments and AI games.'
 export const primary = {
-  '/': ['Shivam Verma | AI/ML Island – Interactive Portfolio', description],
+  '/': ['Shivam Island | Shivam Verma’s Interactive AI/ML Portfolio', description],
   '/quick': ['Shivam Verma | AI/ML Island – Quick Portfolio', 'Read Shivam Verma’s AI/ML Island portfolio, including education, AI/ML experience, projects, skills and résumé.'],
   '/about': ['About Shivam Verma | AI/ML Island', 'Meet Shivam Verma, a Computer Science student in Mumbai working on machine learning, computer vision and accessible AI.'],
   '/projects': ['Machine Learning Projects | Shivam Verma – AI/ML Island', 'Explore GestureBridge sign language recognition, student score prediction and Shivam Verma’s AI/ML projects.'],
@@ -37,5 +37,5 @@ export function metadata(path, name = '', summary = '') {
     (name || 'Explore the Island') + ' | Shivam Verma – AI/ML Island',
     summary || 'Explore this destination in Shivam Verma’s interactive AI/ML portfolio.',
   ]
-  return { title, description: desc, canonical: origin + canonical, indexable: !['/settings', '/menu', '/map'].includes(route) }
+  return { title, description: desc, canonical: origin + canonical + (canonical === '/' ? '' : '/'), indexable: !['/settings', '/menu', '/map'].includes(route) }
 }
